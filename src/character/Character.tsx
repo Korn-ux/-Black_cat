@@ -50,9 +50,9 @@ export function Character(props: Props) {
   }, [state, poses]);
 
   const pose = poses[variant] ?? poses[0];
-  // A code-drawn stride while walking, until real walking frames are drawn:
-  // then `frames` has several images and this is off.
-  const stride = state === "walk" && pose.frames.length === 1;
+  // Disabled for the Black Cat walk pose: the CSS stride clip-path was tuned
+  // for a tall upright figure and would slice the cat horizontally.
+  const stride = false;
 
   useEffect(() => {
     setFrame(0);
