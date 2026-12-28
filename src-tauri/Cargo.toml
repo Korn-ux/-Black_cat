@@ -1,6 +1,6 @@
 [package]
 name = "black-cat"
-version = "0.2.19"
+version = "0.1.0"
 description = "Black Cat"
 authors = ["you"]
 edition = "2021"
