@@ -14,12 +14,18 @@ use serde_json::Value;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-/// Windows Credential Manager target used by `agy.exe` (`zalando/go-keyring`: service="gemini", user="antigravity").
+/// Windows Credential Manager target used by `agy.exe` >=1.6 (`zalando/go-keyring`: service="gemini", user="antigravity-unified").
+const AGY_UNIFIED_KEYRING_TARGET: &str = "gemini:antigravity-unified";
+const AGY_UNIFIED_KEYRING_USER: &str = "antigravity-unified";
+/// Legacy Windows Credential Manager target used by older `agy.exe` (<=1.5).
 const AGY_KEYRING_TARGET: &str = "gemini:antigravity";
+const AGY_KEYRING_USER: &str = "antigravity";
 const VIWE_KEYRING_SERVICE: &str = "com.blackcat.app";
 
+/// Zero-byte marker created by `agy` >=1.6 so it uses unified keyring auth.
+const UNIFIED_MARKER: &str = "antigravity-unified-session";
 /// Sign-in files copied from the user's `~/.gemini`.
-const AUTH_FILES: &[&str] = &["oauth_creds.json", "google_accounts.json", "installation_id"];
+const AUTH_FILES: &[&str] = &["oauth_creds.json", "google_accounts.json", "installation_id", UNIFIED_MARKER];
 /// Marker file written when the user explicitly signs out inside Black Cat so
 /// `prepare()` does not immediately re-copy the old account from `~/.gemini`.
 const LOGGED_OUT_MARKER: &str = ".blackcat_logged_out";
@@ -110,8 +116,16 @@ pub fn index_path() -> Option<PathBuf> {
     Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("com.blackcat.app").join("agy-accounts.json"))
 }
 
+fn agy_unified_keyring_entry() -> keyring::Result<keyring::Entry> {
+    keyring::Entry::new_with_target(AGY_UNIFIED_KEYRING_TARGET, "gemini", AGY_UNIFIED_KEYRING_USER)
+}
+
 fn agy_keyring_entry() -> keyring::Result<keyring::Entry> {
-    keyring::Entry::new_with_target(AGY_KEYRING_TARGET, "gemini", "antigravity")
+    keyring::Entry::new_with_target(AGY_KEYRING_TARGET, "gemini", AGY_KEYRING_USER)
+}
+
+fn uses_unified_session() -> bool {
+    real_gemini_dir().is_some_and(|d| d.join(UNIFIED_MARKER).is_file())
 }
 
 fn saved_keyring_entry(email: &str) -> Result<keyring::Entry, String> {
@@ -120,11 +134,16 @@ fn saved_keyring_entry(email: &str) -> Result<keyring::Entry, String> {
 }
 
 /// Read `agy.exe`'s live OAuth credential bytes from Windows Credential Manager.
+/// Tries `gemini:antigravity-unified` (`agy` >=1.6) first, then legacy `gemini:antigravity`.
 pub fn read_agy_keyring() -> Option<Vec<u8>> {
-    agy_keyring_entry()
-        .and_then(|e| e.get_secret())
-        .ok()
-        .filter(|b| !b.is_empty())
+    for entry in [agy_unified_keyring_entry(), agy_keyring_entry()] {
+        if let Ok(bytes) = entry.and_then(|e| e.get_secret()) {
+            if !bytes.is_empty() {
+                return Some(bytes);
+            }
+        }
+    }
+    None
 }
 
 /// True when `agy.exe` currently has a live credential in Windows Credential Manager.
@@ -134,16 +153,33 @@ pub fn has_live_keyring() -> bool {
 
 /// Write raw credential bytes into `agy.exe`'s Windows Credential Manager entry.
 pub fn write_agy_keyring(secret: &[u8]) -> Result<(), String> {
-    agy_keyring_entry()
+    let entry = if uses_unified_session() {
+        agy_unified_keyring_entry()
+    } else {
+        agy_keyring_entry()
+    };
+    entry
         .and_then(|e| e.set_secret(secret))
         .map_err(|e| e.to_string())
 }
 
-/// Delete `agy.exe`'s live credential from Windows Credential Manager so `agy` signs out.
+/// Delete `agy.exe`'s live credentials (unified and legacy) from Windows Credential Manager so `agy` signs out.
 pub fn delete_agy_keyring() -> Result<(), String> {
-    match agy_keyring_entry().and_then(|e| e.delete_credential()) {
-        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
-        Err(e) => Err(e.to_string()),
+    let mut first_err: Option<String> = None;
+    for entry in [agy_unified_keyring_entry(), agy_keyring_entry()] {
+        match entry.and_then(|e| e.delete_credential()) {
+            Ok(()) | Err(keyring::Error::NoEntry) => {}
+            Err(e) => {
+                if first_err.is_none() {
+                    first_err = Some(e.to_string());
+                }
+            }
+        }
+    }
+    if let Some(e) = first_err {
+        Err(e)
+    } else {
+        Ok(())
     }
 }
 
@@ -320,7 +356,7 @@ pub fn list_google_accounts_with_live(live_email: Option<&str>) -> Vec<GoogleAcc
     }
     let idx = index_path().map(|p| load_index(&p)).unwrap_or_default();
     let real = real_gemini_dir();
-    let live = has_live_keyring();
+    let live = has_live_keyring() || live_email.is_some();
     let active_now = if live {
         live_email.map(String::from).or_else(current_active_email)
     } else {
@@ -573,6 +609,7 @@ mod tests {
     fn only_sign_in_files_and_plain_settings_are_set_up() {
         let (real, home) = (temp("real"), temp("home"));
         std::fs::write(real.join("oauth_creds.json"), "creds").unwrap();
+        std::fs::write(real.join(UNIFIED_MARKER), "").unwrap();
         std::fs::write(real.join("settings.json"), "{\"hooks\":{}}").unwrap();
         std::fs::create_dir_all(real.join("config")).unwrap();
         std::fs::write(real.join("config").join("mcp_config.json"), "{}").unwrap();
@@ -580,6 +617,7 @@ mod tests {
         prepare_in(&real, &home).unwrap();
         let g = home.join(".gemini");
         assert_eq!(std::fs::read_to_string(g.join("oauth_creds.json")).unwrap(), "creds");
+        assert!(g.join(UNIFIED_MARKER).is_file(), "unified session marker is copied");
         assert_eq!(std::fs::read_to_string(g.join("settings.json")).unwrap(), SETTINGS);
         assert!(!g.join("config").exists(), "no MCP servers or plugins");
         assert!(!g.join("google_accounts.json").exists(), "missing files are skipped");

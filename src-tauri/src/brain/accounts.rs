@@ -256,10 +256,15 @@ async fn status(k: Kind) -> AccountStatus {
         return AccountStatus { method: "none".into(), ..Default::default() };
     }
     if k == Kind::Antigravity {
-        if !super::agy_home::has_live_keyring() {
+        let has_kr = super::agy_home::has_live_keyring();
+        let email = if has_kr {
+            verify_agy_live_email().await
+        } else {
+            cli_accounts::query_agy_cli_email().await
+        };
+        if !has_kr && email.is_none() {
             return AccountStatus { installed: true, method: "none".into(), ..Default::default() };
         }
-        let email = verify_agy_live_email().await;
         if let Some(ref e) = email {
             super::agy_home::reconcile_live_email(Some(e));
         }
@@ -450,7 +455,7 @@ async fn login_antigravity(
 
     let outcome = tokio::select! {
         r = tokio::time::timeout(Duration::from_secs(LOGIN_SECS), child.wait()) => match r {
-            Ok(Ok(_)) if super::agy_home::has_live_keyring() => Ok(()),
+            Ok(Ok(_)) if super::agy_home::has_live_keyring() || cli_accounts::query_agy_cli_email().await.is_some() => Ok(()),
             Ok(Ok(_)) => Err("ຍັງບໍ່ໄດ້ login (ກົດລອງໃໝ່ອີກເທື່ອ)".to_string()),
             Ok(Err(e)) => Err(e.to_string()),
             Err(_) => Err("ໝົດເວລາ: ບໍ່ໄດ້ login ພາຍໃນ 10 ນາທີ".to_string()),
@@ -467,9 +472,14 @@ async fn login_antigravity(
         return Err(err);
     }
 
-    let live_email = verify_agy_live_email().await;
+    let live_email = match cli_accounts::query_agy_cli_email().await {
+        Some(e) => Some(e),
+        None => verify_agy_live_email().await,
+    };
     let resolved = live_email.as_deref().or(login_hint.as_deref());
+    super::agy_home::clear_logged_out_marker();
     let _ = super::agy_home::save_logged_in_account(resolved);
+    let _ = super::agy_home::prepare();
     Ok(status(Kind::Antigravity).await)
 }
 

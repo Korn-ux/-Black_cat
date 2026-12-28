@@ -100,18 +100,16 @@ export function SettingsPanel({ onSaved, onClose, compact, initialProvider }: Pr
         setS(v.settings);
         setHasKey(v.has_key);
         autoLoad(v.settings, v.has_key);
-      } else if (initialProvider) {
+      } else {
         const d = defaultSettings(initialProvider);
-        const last = rememberedModel(initialProvider);
+        const last = rememberedModel(d.provider);
         const init = last ? { ...d, model: last } : d;
         setS(init);
-        brain.hasKey(initialProvider).then((k) => {
+        brain.hasKey(d.provider).then((k) => {
           if (loadSeqRef.current !== seq) return;
           setHasKey(k);
           autoLoad(init, k);
         });
-      } else {
-        setHasKey(v.has_key);
       }
     });
   }, [tier, tierReady]);

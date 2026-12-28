@@ -70,17 +70,16 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         <section>
           <h2>ສະບາຍດີ! ມາຕັ້ງຄ່າ Black Cat ກັນ 👋</h2>
           <p className="muted">
-            ລາວຕ້ອງການ "ສະໝອງ" (AI) ເພື່ອລົມ ແລະ ເຮັດວຽກໃຫ້ເຈົ້າ. <b>ແນະນຳ: Google Gemini</b>, ໃຊ້ຟຣີ, ລົມພາສາລາວໄດ້ດີກວ່າ model
-            ໃນເຄື່ອງ, ສັ່ງງານ ແລະ ເບິ່ງຮູບໄດ້.{" "}
+            ລາວຕ້ອງການ "ສະໝອງ" (AI) ເພື່ອລົມ ແລະ ເຮັດວຽກໃຫ້ເຈົ້າ. <b>ແນະນຳ: Google Antigravity (CLI)</b> — ໃຊ້ບັນຊີ Google
+            ທີ່ login ໄວ້ແລ້ວ, ບໍ່ຕ້ອງໃສ່ API key. ຫຼື ເລືອກ <b>Google Gemini (AI Studio)</b>{" "}
             <button type="button" className="text-btn inline" onClick={() => openUrl("https://aistudio.google.com/apikey")}>
               ເອົາ API key ຟຣີ ↗
             </button>
           </p>
           <p className="muted">
-            ບໍ່ຢາກໃຊ້ເນັດ? ເລືອກ <b>Ollama (ໃນເຄື່ອງ)</b> (ຕ້ອງຕິດຕັ້ງ Ollama ກ່ອນ). model ນ້ອຍລົມລາວບໍ່ຄ່ອຍຖືກ, ແລະ ບາງໂຕສັ່ງງານບໍ່ໄດ້.
-            ວາງ key → ເລືອກ model → <b>ທົດສອບ</b> → <b>ບັນທຶກ</b>.
+            ບໍ່ຢາກໃຊ້ເນັດ? ເລືອກ <b>Ollama (ໃນເຄື່ອງ)</b> (ຕ້ອງຕິດຕັ້ງ Ollama ກ່ອນ). ກົດ login/ເລືອກ model → <b>ທົດສອບ</b> → <b>ບັນທຶກ</b>.
           </p>
-          <SettingsPanel compact initialProvider="gemini" onSaved={(caps) => (caps.tools === false ? setChatOnly(true) : setStep(1))} />
+          <SettingsPanel compact initialProvider="antigravity" onSaved={(caps) => (caps.tools === false ? setChatOnly(true) : setStep(1))} />
           {chatOnly && (
             <div className="status warn-box">
               <div>{NO_TOOLS_WARNING}</div>

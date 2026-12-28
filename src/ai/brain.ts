@@ -30,8 +30,19 @@ export const SUBSCRIPTION_PRESETS: Preset[] = [
     label: "Google Antigravity (CLI)",
     baseUrl: "local://antigravity",
     needsKey: false,
-    defaultModel: "gemini-pro-orchestrator-neon",
-    modelHint: "gemini-pro-orchestrator-neon, gemini-4-neon-high, gemini-4-argon-high, gemini-3.8-flash-high",
+    defaultModel: "gemini-helium-high",
+    fallbackModels: [
+      "default",
+      "gemini-helium-high",
+      "gemini-helium-xhigh",
+      "gemini-helium-medium",
+      "gemini-helium-low",
+      "gemini-4-hydrogen-high",
+      "gemini-4-hydrogen-xhigh",
+      "gemini-4-hydrogen-medium",
+      "gemini-4-hydrogen-low",
+    ],
+    modelHint: "gemini-helium-high, gemini-helium-medium, gemini-4-hydrogen-high",
     group: "subscription",
   },
   {
@@ -224,7 +235,7 @@ export interface Caps {
   tools: boolean | null;
 }
 
-export function defaultSettings(id = "anthropic"): Settings {
+export function defaultSettings(id = "antigravity"): Settings {
   const p = presetOf(id);
   return { provider: p.id, base_url: p.baseUrl, model: p.defaultModel ?? "", share_apps: true };
 }
