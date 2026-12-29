@@ -49,6 +49,8 @@ if (!existsSync(join(nsis, exe)) || !existsSync(join(nsis, `${exe}.sig`))) fail(
 const out = join("release", `v${version}`);
 mkdirSync(out, { recursive: true });
 copyFileSync(join(nsis, exe), join(out, exe));
+// GitHub Releases replaces spaces in uploaded asset names with dots.
+const assetName = exe.replace(/ /g, ".");
 const latest = {
   version,
   notes,
@@ -56,7 +58,7 @@ const latest = {
   platforms: {
     "windows-x86_64": {
       signature: readFileSync(join(nsis, `${exe}.sig`), "utf8").trim(),
-      url: `https://github.com/${RELEASES_REPO}/releases/download/v${version}/${exe}`,
+      url: `https://github.com/${RELEASES_REPO}/releases/download/v${version}/${assetName}`,
     },
   },
 };
