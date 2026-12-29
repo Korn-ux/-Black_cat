@@ -98,9 +98,9 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDhGMzU3NTlCNDBFRjc1MTUKUldRVmRlOUFtM1UxanpqRDFlSFpjME1zSHowZi8vSkIxalIrK2F3SXY0dVB3Yk4rS1hTSkJmdzMK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU2RjBFRThFNTQzNzM1MUEKUldRYU5UZFVqdTd3NXBVaWxIdnE3Mk5qdmhrYXZTOCtOVUQ0Y041WUcway9Ib3BydGNES1NXdWoK",
       "endpoints": [
-        "https://github.com/HM186812/Miss-viwe-release/releases/latest/download/latest.json"
+        "https://github.com/Korn-ux/-Black_cat/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"

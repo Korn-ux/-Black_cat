@@ -1,6 +1,6 @@
 // Release a new version: bump, build + sign, write latest.json, publish.
-//   node scripts/release.mjs 0.2.0 "What's new"
-// Needs the signing key at %USERPROFILE%\.tauri\miss-viwe.key (back it up!).
+//   node scripts/release.mjs 0.1.2 "What's new"
+// Needs the signing key at %USERPROFILE%\.tauri\black-cat.key (back it up!).
 // Publishes to the public releases repo with the GitHub CLI (gh) when it is
 // installed and logged in; otherwise prints the files to upload by hand.
 import { execSync } from "node:child_process";
@@ -8,8 +8,8 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync } from
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const RELEASES_REPO = "HM186812/Miss-viwe-release";
-const KEY = join(homedir(), ".tauri", "miss-viwe.key");
+const RELEASES_REPO = "Korn-ux/-Black_cat";
+const KEY = join(homedir(), ".tauri", "black-cat.key");
 const [version, notes = ""] = process.argv.slice(2);
 
 const sh = (cmd, env) => execSync(cmd, { stdio: "inherit", env: { ...process.env, ...env } });
@@ -44,7 +44,7 @@ sh(`npm run tauri build -- --config ${extra}`, { TAURI_SIGNING_PRIVATE_KEY: KEY,
 
 // 3. Collect the installer, its signature, and write latest.json.
 const nsis = "src-tauri/target/release/bundle/nsis";
-const exe = `Miss_Viwe_${version}_x64-setup.exe`;
+const exe = `Black Cat_${version}_x64-setup.exe`;
 if (!existsSync(join(nsis, exe)) || !existsSync(join(nsis, `${exe}.sig`))) fail(`missing ${exe} or its .sig in ${nsis}`);
 const out = join("release", `v${version}`);
 mkdirSync(out, { recursive: true });
@@ -76,7 +76,7 @@ const gh = ghCandidates.find((g) => {
   }
 });
 if (gh) {
-  sh(`${gh} release create v${version} --repo ${RELEASES_REPO} --title "Miss Viwe ${version}" --notes ${JSON.stringify(notes || `Miss Viwe ${version}`)} "${join(out, exe)}" "${join(out, "latest.json")}"`);
+  sh(`${gh} release create v${version} --repo ${RELEASES_REPO} --title "Black Cat ${version}" --notes ${JSON.stringify(notes || `Black Cat ${version}`)} "${join(out, exe)}" "${join(out, "latest.json")}"`);
   console.log(`✓ published https://github.com/${RELEASES_REPO}/releases/tag/v${version}`);
 } else {
   console.log(`\nGitHub CLI not available. Create release "v${version}" at https://github.com/${RELEASES_REPO}/releases/new and upload:\n  ${join(out, exe)}\n  ${join(out, "latest.json")}`);
