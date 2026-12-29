@@ -34,5 +34,5 @@ export async function cardRect(): Promise<CardRect | null> {
 
 /** Tell the player whether she's sitting on it (it makes room for her legs). */
 export function tellSeated(seated: boolean) {
-  emitTo(PLAYER_LABEL, "viwe-seated", seated).catch(() => {});
+  emitTo(PLAYER_LABEL, "blackcat-seated", seated).catch(() => {});
 }

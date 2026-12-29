@@ -325,14 +325,14 @@ mod tests {
         assert_eq!(describe_list(&[win("chrome", "YouTube")]), "Open windows, topmost first:\n- YouTube (chrome)");
     }
 
-    /// Reads a window for real (topmost, or VIWE_WINDOW=part of a title):
+    /// Reads a window for real (topmost, or BLACKCAT_WINDOW=part of a title):
     /// `cargo test --lib real_read_window -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn real_read_window() {
         println!("{}", list_windows().unwrap());
         let t = std::time::Instant::now();
-        let text = read_window(&std::env::var("VIWE_WINDOW").unwrap_or_default()).unwrap();
+        let text = read_window(&std::env::var("BLACKCAT_WINDOW").unwrap_or_default()).unwrap();
         println!("({:?}) {}", t.elapsed(), clip(&text, 1500));
     }
 }

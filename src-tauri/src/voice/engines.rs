@@ -67,12 +67,18 @@ impl Asr {
 // ------------------------------------------------------------------ TTS
 
 /// Names the English lexicons don't know, spelled as words they do know.
-/// ("Viwe" read as "vee-way".)
-const NAMES: &[(&str, &[&str])] = &[("viwe", &["vee", "way"])];
+const NAMES: &[(&str, &[&str])] = &[];
 
 /// Write a small lexicon with NAMES, built from `base`'s own entries so it
 /// matches that model's phoneme format. Returns its path.
 fn names_lexicon(dir: &Path, base: &Path) -> Option<String> {
+    names_lexicon_for(dir, base, NAMES)
+}
+
+fn names_lexicon_for(dir: &Path, base: &Path, names: &[(&str, &[&str])]) -> Option<String> {
+    if names.is_empty() {
+        return None;
+    }
     let text = std::fs::read_to_string(base).ok()?;
     let lookup = |w: &str| {
         text.lines().find_map(|l| {
@@ -81,7 +87,7 @@ fn names_lexicon(dir: &Path, base: &Path) -> Option<String> {
         })
     };
     let mut out = String::new();
-    for (name, parts) in NAMES {
+    for (name, parts) in names {
         let pieces: Option<Vec<String>> = parts.iter().map(|p| lookup(p)).collect();
         let Some(pieces) = pieces else { continue };
         // Some lexicons put a marker such as "||" before the phonemes; keep
@@ -278,18 +284,18 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("mv-names-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let base = dir.join("lex.txt");
-        std::fs::write(&base, "veer x
-vee || vˈ iː
-way || wˈ e ɪ
+        std::fs::write(&base, "black x
+black || b l ˈ æ k
+cat || k ˈ æ t
 ").unwrap();
-        let p = names_lexicon(&dir, &base).unwrap();
-        assert_eq!(std::fs::read_to_string(p).unwrap(), "viwe || vˈ iː wˈ e ɪ
+        let p = names_lexicon_for(&dir, &base, &[("blackcat", &["black", "cat"])]).unwrap();
+        assert_eq!(std::fs::read_to_string(p).unwrap(), "blackcat || b l ˈ æ k k ˈ æ t
 ");
-        std::fs::write(&base, "vee v ˈ i
-way w ˈ A
+        std::fs::write(&base, "black b l æ k
+cat k æ t
 ").unwrap();
-        let p = names_lexicon(&dir, &base).unwrap();
-        assert_eq!(std::fs::read_to_string(p).unwrap(), "viwe v ˈ i w ˈ A
+        let p = names_lexicon_for(&dir, &base, &[("blackcat", &["black", "cat"])]).unwrap();
+        assert_eq!(std::fs::read_to_string(p).unwrap(), "blackcat b l æ k k æ t
 ");
         std::fs::remove_dir_all(&dir).unwrap();
     }

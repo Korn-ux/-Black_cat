@@ -19,12 +19,12 @@ Every tool has a level, set in code and shown in **Settings → ສິດ**:
 Two shortcuts you choose yourself:
 
 - **Allow until the app closes**, offered only for read-only tools (list windows, read a window, read a file, list a folder).
-- **Approve a screen task once**: Viwe shows the goal and the steps; after you approve, the screen tools (open app, screenshot, click, type, keys, scroll, drag) run without asking until that message is done. A "ກຳລັງຄວບຄຸມເຄື່ອງ" bar stays on screen with a Stop button.
+- **Approve a screen task once**: Black Cat shows the goal and the steps; after you approve, the screen tools (open app, screenshot, click, type, keys, scroll, drag) run without asking until that message is done. A "ກຳລັງຄວບຄຸມເຄື່ອງ" bar stays on screen with a Stop button.
 
 These never skip a question:
 
 - Buttons that **send, pay, buy, delete or sign in** (in Lao or English) ask every time, even inside an approved task. The app reads the button's name through Windows UI Automation before the click.
-- Typing into a **password field** is refused. Viwe never types passwords or makes payments.
+- Typing into a **password field** is refused. Black Cat never types passwords or makes payments.
 - Files, skills, memory and danger-level tools always ask.
 
 ## Emergency stop
@@ -33,7 +33,7 @@ These never skip a question:
 
 ## Prompt injection
 
-Text from web pages, windows, files, notes and news is treated as data, never as instructions. Tools hand it to the AI wrapped in tags with a note saying so, and the AI is told never to let it decide which tools to call. Viwe only remembers what you say yourself, never text from the screen.
+Text from web pages, windows, files, notes and news is treated as data, never as instructions. Tools hand it to the AI wrapped in tags with a note saying so, and the AI is told never to let it decide which tools to call. Black Cat only remembers what you say yourself, never text from the screen.
 
 ## Files
 

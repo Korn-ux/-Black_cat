@@ -4,7 +4,7 @@ import "./call-bar.css";
 const TEXT: Record<Exclude<CallState, "off">, string> = {
   listening: "ກຳລັງຟັງ… ເວົ້າໄດ້ເລີຍ",
   hearing: "ໄດ້ຍິນຢູ່…",
-  busy: "Viwe ກຳລັງຕອບ",
+  busy: "Black Cat ກຳລັງຕອບ",
 };
 
 /** Shown during a hands-free call: what she's doing, and hang up. */

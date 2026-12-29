@@ -274,7 +274,7 @@ fn real_gemini() {
     let ask = |tools: Vec<crate::brain::ToolSpec>| ChatRequest {
         system_stable: super::prompt::stable(super::personality::DEFAULT),
         system_memory: String::new(),
-        messages: vec![Msg::new(Role::User, super::prompt::user_turn(&std::env::var("VIWE_PROMPT").unwrap_or_else(|_| "ສະບາຍດີ".into()), "Tuesday 17 November, 08:30", &[]))],
+        messages: vec![Msg::new(Role::User, super::prompt::user_turn(&std::env::var("BLACKCAT_PROMPT").unwrap_or_else(|_| "ສະບາຍດີ".into()), "Tuesday 17 November, 08:30", &[]))],
         max_tokens: 400,
         tools,
     };

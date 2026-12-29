@@ -16,7 +16,7 @@ const TICK: Duration = Duration::from_millis(100);
 const WINDOW: usize = 512;
 /// Shorter than this is a cough or a click, not speech.
 const MIN_UTTERANCE_S: f32 = 0.4;
-/// Wait briefly after Viwe stops speaking before listening again so speaker
+/// Wait briefly after Black Cat stops speaking before listening again so speaker
 /// echo does not immediately re-trigger VAD.
 const ECHO_COOLDOWN: Duration = Duration::from_millis(350);
 
@@ -177,7 +177,7 @@ mod tests {
         let (tts_e, tts_dir) = get("kitten-en");
         let (asr_e, asr_dir) = get("omnilingual-300m");
 
-        let audio = SherpaTts::load(tts_e, &tts_dir, 0, 1.0).unwrap().synth("Hello Viwe, can you open YouTube for me?").unwrap();
+        let audio = SherpaTts::load(tts_e, &tts_dir, 0, 1.0).unwrap().synth("Hello Black Cat, can you open YouTube for me?").unwrap();
         let mut pcm = vec![0.0f32; mic::RATE as usize]; // 1 s silence
         pcm.extend(mic::resample(&audio.samples, audio.rate, mic::RATE));
         pcm.extend(vec![0.0f32; mic::RATE as usize * 2]);

@@ -45,7 +45,7 @@ const modelList = (Array.isArray(models) ? models : models.models ?? []).map((m)
 
 const out = `# Third-party notices
 
-Miss Viwe is built on open-source software. This list is generated from the dependency metadata by \`scripts/third-party-notices.mjs\`; each package's own license file is the authoritative text.
+Black Cat is built on open-source software. This list is generated from the dependency metadata by \`scripts/third-party-notices.mjs\`; each package's own license file is the authoritative text.
 
 ## Speech models (downloaded on first use)
 

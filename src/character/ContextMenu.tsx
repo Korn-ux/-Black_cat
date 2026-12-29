@@ -151,7 +151,7 @@ export function ContextMenu({ at, quiet, inCall, onAction, onClose }: Props) {
     <div ref={ref} className="ctx-menu" role="menu" aria-label="Black Cat" tabIndex={-1} data-hit style={{ left: pos.x, top: pos.y }} onContextMenu={(e) => e.preventDefault()}>
       <div className="cm-head">Black Cat</div>
       {item("chat", "ລົມ")}
-      {item("call", inCall ? "ວາງສາຍ" : "ໂທຫາ Viwe")}
+      {item("call", inCall ? "ວາງສາຍ" : "ໂທຫາ Black Cat")}
       {item("settings", "ເປີດການຕັ້ງຄ່າ")}
       <button type="button" role="menuitemcheckbox" aria-checked={quiet} className="cm-item" onClick={() => act("quiet")}>
         <Glyph name="quiet" />

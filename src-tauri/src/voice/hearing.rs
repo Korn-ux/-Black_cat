@@ -75,7 +75,7 @@ mod tests {
         let root = std::path::PathBuf::from(std::env::var("APPDATA").unwrap()).join("com.blackcat.app").join("models");
         let e = models::find("omnilingual-300m").unwrap();
         let local = Asr::load(e, &models::model_dir(&root, e), "").unwrap();
-        for (n, said) in ["ສະບາຍດີ Viwe, ມື້ນີ້ເຈົ້າເປັນແນວໃດ?", "ຊ່ວຍເປີດເພງໃຫ້ແດ່", "ລົດ Vios ຄວນປ່ຽນນ້ຳມັນເຄື່ອງເມື່ອໃດ?"].iter().enumerate() {
+        for (n, said) in ["ສະບາຍດີ Black Cat, ມື້ນີ້ເຈົ້າເປັນແນວໃດ?", "ຊ່ວຍເປີດເພງໃຫ້ແດ່", "ລົດ Vios ຄວນປ່ຽນນ້ຳມັນເຄື່ອງເມື່ອໃດ?"].iter().enumerate() {
             // The clip from an earlier run (16 kHz f32), else a new one from Gemini TTS.
             let saved = std::env::temp_dir().join(format!("black-cat-lao-{n}.f32"));
             let pcm: Vec<f32> = match std::fs::read(&saved) {

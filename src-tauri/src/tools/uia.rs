@@ -199,14 +199,14 @@ mod tests {
 
     /// Finds (never presses) a control in a real window, and names what is
     /// under the screen's top-left corner:
-    /// `VIWE_WINDOW=Code VIWE_CONTROL=File cargo test --lib real_uia -- --ignored --nocapture`
+    /// `BLACKCAT_WINDOW=Code BLACKCAT_CONTROL=File cargo test --lib real_uia -- --ignored --nocapture`
     #[test]
     #[ignore]
     #[cfg(windows)]
     fn real_uia() {
         let windows = crate::ledges::titled_windows();
-        let win = crate::tools::screen_text::pick(&windows, &std::env::var("VIWE_WINDOW").unwrap_or_default()).unwrap();
-        let name = std::env::var("VIWE_CONTROL").unwrap_or_else(|_| "File".into());
+        let win = crate::tools::screen_text::pick(&windows, &std::env::var("BLACKCAT_WINDOW").unwrap_or_default()).unwrap();
+        let name = std::env::var("BLACKCAT_CONTROL").unwrap_or_else(|_| "File".into());
         let t = std::time::Instant::now();
         let hit = imp::locate(win.id, &name).unwrap();
         println!("({:?}) in \"{}\": {} \"{}\" at ({}, {}), sensitive={}", t.elapsed(), win.title, hit.kind, hit.name, hit.x, hit.y, sensitive(&hit.name));

@@ -212,7 +212,7 @@ export function rememberModel(provider: string, model: string): void {
   const m = model.trim();
   if (!provider || !m) return;
   try {
-    localStorage.setItem(`viwe.lastModel.${provider}`, m);
+    localStorage.setItem(`blackcat.lastModel.${provider}`, m);
   } catch {
     // ignore storage errors
   }
@@ -220,7 +220,7 @@ export function rememberModel(provider: string, model: string): void {
 
 export function rememberedModel(provider: string): string | null {
   try {
-    return localStorage.getItem(`viwe.lastModel.${provider}`) || null;
+    return localStorage.getItem(`blackcat.lastModel.${provider}`) || null;
   } catch {
     return null;
   }
@@ -579,7 +579,7 @@ function agentCliText(d: string): string {
     case "limit":
       return `ແພັກເກັດຂອງ ${cli} ໃຊ້ຮອດຂີດຈຳກັດແລ້ວ 📅 ລໍໃຫ້ຂີດຈຳກັດຣີເຊັດ ຫຼື ປ່ຽນໄປໃຊ້ສະໝອງອື່ນ` + quote;
     case "tool":
-      return `${cli} ພະຍາຍາມໃຊ້ເຄື່ອງມືຂອງມັນເອງ ເລີຍຢຸດມັນໄວ້ 🛑 (ທຸກ tool ຕ້ອງຜ່ານການອະນຸຍາດຂອງ Viwe). ຖາມໃໝ່ອີກເທື່ອ`;
+      return `${cli} ພະຍາຍາມໃຊ້ເຄື່ອງມືຂອງມັນເອງ ເລີຍຢຸດມັນໄວ້ 🛑 (ທຸກ tool ຕ້ອງຜ່ານການອະນຸຍາດຂອງ Black Cat). ຖາມໃໝ່ອີກເທື່ອ`;
     case "timeout":
       return `${cli} ຕອບຊ້າເກີນໄປ (timeout) ⏳ ລອງສົ່ງໃໝ່ ຫຼື ກົດສືບຕໍ່` + quote;
     case "offline":

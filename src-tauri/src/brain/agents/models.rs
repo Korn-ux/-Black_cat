@@ -186,7 +186,7 @@ pub fn tools_for_agent(agent: Agent, mode: ToolsMode, has_project: bool) -> Vec<
 }
 
 /// Resolve the worker's `(Settings, Option<key>)` with precedence:
-/// 1) per-task override, 2) agent's saved brain, 3) Viwe's active brain.
+/// 1) per-task override, 2) agent's saved brain, 3) Black Cat's active brain.
 pub fn resolve_worker_brain(
     app: &AppHandle,
     mem: &Memory,
@@ -206,7 +206,7 @@ pub fn resolve_worker_brain(
     settings_from_override(configured, base, share_apps)
 }
 
-/// Resolve `agent-devil`'s `(Settings, Option<key>)` (own override, else Viwe's active brain).
+/// Resolve `agent-devil`'s `(Settings, Option<key>)` (own override, else Black Cat's active brain).
 pub fn resolve_reviewer_brain(app: &AppHandle, mem: &Memory) -> Result<(Settings, Option<String>), String> {
     let base = mode::active(app, mem).1;
     let share_apps = base.as_ref().map(|s| s.share_apps).unwrap_or(true);
@@ -362,7 +362,7 @@ pub fn configure_from_tool(
     Ok(format!("Updated custom agent '{cid}' -> model: {model_desc}, tools: {tmode}."))
 }
 
-/// Concise team configuration block for `system_memory` so Viwe sees each
+/// Concise team configuration block for `system_memory` so Black Cat sees each
 /// agent's assigned model and ready providers on this computer.
 pub fn team_prompt_block(app: &AppHandle) -> String {
     let cfg = load_team_config(app);

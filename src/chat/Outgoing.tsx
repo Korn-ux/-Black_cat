@@ -94,7 +94,7 @@ export function Outgoing({
           ))}
         </ul>
       )}
-      {dragging && <div className="chat-drop">ປ່ອຍໄຟລ໌, ໂຟນເດີ, ຮູບ ຫຼື ວິດີໂອໃສ່ນີ້ ເພື່ອສົ່ງໃຫ້ Viwe</div>}
+      {dragging && <div className="chat-drop">ປ່ອຍໄຟລ໌, ໂຟນເດີ, ຮູບ ຫຼື ວິດີໂອໃສ່ນີ້ ເພື່ອສົ່ງໃຫ້ Black Cat</div>}
     </>
   );
 }

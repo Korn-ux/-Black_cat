@@ -494,7 +494,7 @@ fn extract_frames_ffmpeg(path: &Path, count: usize) -> Result<VideoFramesResult,
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_nanos())
         .unwrap_or(0);
-    let tmp = std::env::temp_dir().join(format!("viwe-vid-{}-{stamp}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("blackcat-vid-{}-{stamp}", std::process::id()));
     std::fs::create_dir_all(&tmp).map_err(|e| format!("temp folder failed: {e}"))?;
 
     let mut frames = Vec::new();
@@ -537,7 +537,7 @@ mod tests {
     use super::*;
 
     fn temp(tag: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("viwe-attach-{tag}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("blackcat-attach-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d

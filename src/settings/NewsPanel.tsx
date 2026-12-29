@@ -19,7 +19,7 @@ const TOPICS: { id: string; label: string }[] = [
 
 const topicLabel = (id: string) => TOPICS.find((t) => t.id === id)?.label ?? id;
 
-/** Settings → ຂ່າວ: the RSS feeds Viwe reads when asked for the news. */
+/** Settings → ຂ່າວ: the RSS feeds Black Cat reads when asked for the news. */
 export function NewsPanel() {
   const [list, setList] = useState<Source[]>([]);
   const [draft, setDraft] = useState<Source>({ name: "", url: "", topic: "lao", enabled: true });
@@ -77,7 +77,7 @@ export function NewsPanel() {
         <strong>ຂ່າວ</strong>
       </div>
       <div className="muted">
-        ແຫຼ່ງຂ່າວ (RSS) ທີ່ Viwe ອ່ານເມື່ອເຈົ້າຖາມ “ມີຂ່າວຫຍັງແດ່”. ລາວສະຫຼຸບ ແລະ ບອກແຫຼ່ງທຸກຄັ້ງ.
+        ແຫຼ່ງຂ່າວ (RSS) ທີ່ Black Cat ອ່ານເມື່ອເຈົ້າຖາມ “ມີຂ່າວຫຍັງແດ່”. ລາວສະຫຼຸບ ແລະ ບອກແຫຼ່ງທຸກຄັ້ງ.
       </div>
 
       <ul className="feed-list">

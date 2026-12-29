@@ -346,7 +346,7 @@ mod tests {
         assert_eq!(openai_size("9:16", "gpt-image-1"), "1024x1536");
         assert_eq!(openai_size("1:1", "gpt-image-1"), "1024x1024");
 
-        let root = std::env::temp_dir().join(format!("viwe-imggen-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("blackcat-imggen-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let img = GeneratedImage { bytes: b"hello".to_vec(), mime: "image/png".into(), model: "test".into() };
         let p1 = save_image_in(&root, "ແມວນ້ອຍ", &img).unwrap();

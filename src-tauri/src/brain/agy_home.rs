@@ -20,7 +20,7 @@ const AGY_UNIFIED_KEYRING_USER: &str = "antigravity-unified";
 /// Legacy Windows Credential Manager target used by older `agy.exe` (<=1.5).
 const AGY_KEYRING_TARGET: &str = "gemini:antigravity";
 const AGY_KEYRING_USER: &str = "antigravity";
-const VIWE_KEYRING_SERVICE: &str = "com.blackcat.app";
+const BLACKCAT_KEYRING_SERVICE: &str = "com.blackcat.app";
 
 /// Zero-byte marker created by `agy` >=1.6 so it uses unified keyring auth.
 const UNIFIED_MARKER: &str = "antigravity-unified-session";
@@ -130,7 +130,7 @@ fn uses_unified_session() -> bool {
 
 fn saved_keyring_entry(email: &str) -> Result<keyring::Entry, String> {
     let key = account_dir_name(email).ok_or_else(|| "ອີເມວບໍ່ຖືກຕ້ອງ".to_string())?;
-    keyring::Entry::new(VIWE_KEYRING_SERVICE, &format!("agy-account:{key}")).map_err(|e| e.to_string())
+    keyring::Entry::new(BLACKCAT_KEYRING_SERVICE, &format!("agy-account:{key}")).map_err(|e| e.to_string())
 }
 
 /// Read `agy.exe`'s live OAuth credential bytes from Windows Credential Manager.
@@ -599,7 +599,7 @@ mod tests {
     use super::*;
 
     fn temp(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("viwe-agy-{name}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("blackcat-agy-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d

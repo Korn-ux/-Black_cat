@@ -349,10 +349,10 @@ fn old_tool_results_are_shortened_new_ones_kept() {
 }
 
 /// Does Black Cat hand making-work to her team instead of driving apps? Real plan CLI, one request per message:
-/// $env:CLI="antigravity"; cargo test --lib real_viwe_routes_to_team -- --ignored --nocapture
+/// $env:CLI="antigravity"; cargo test --lib real_blackcat_routes_to_team -- --ignored --nocapture
 #[test]
 #[ignore]
-fn real_viwe_routes_to_team() {
+fn real_blackcat_routes_to_team() {
     use crate::brain::agent_cli::Kind;
     let kind = Kind::from_id(&std::env::var("CLI").unwrap_or_else(|_| "antigravity".into())).expect("CLI id");
     let model = std::env::var("MODEL").unwrap_or_else(|_| "default".into());
@@ -363,7 +363,7 @@ fn real_viwe_routes_to_team() {
         .map(crate::tools::catalog::Tool::spec)
         .collect();
     let cases = [
-        ("viwe ໄປອອກແບບລະບົບ animation ໃນ figma ໃຫ້ແນ່", Some("dispatch_agent")),
+        ("blackcat ໄປອອກແບບລະບົບ animation ໃນ figma ໃຫ້ແນ່", Some("dispatch_agent")),
         ("ສ້າງ flowchart ງ່າຍໆໃນ figma ໃຫ້ເບິ່ງແນ່", Some("dispatch_agent")),
         ("ຂຽນເອກະສານແຜນລະບົບ multi-agent ເປັນ html ໃຫ້ແນ່", Some("dispatch_agent")),
         ("ເປີດ youtube ໃຫ້ແນ່", Some("open_website")),

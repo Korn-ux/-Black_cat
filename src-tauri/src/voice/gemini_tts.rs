@@ -419,7 +419,7 @@ mod tests {
         let key = crate::brain::secrets::get("gemini").expect("save a Gemini key in Settings → Brain first");
         let t = GeminiTts::new(reqwest::Client::new(), key, "", "");
         let start = Instant::now();
-        let audio = t.synth("ສະບາຍດີ! ຂ້ອຍແມ່ນ Viwe ເອງ, ຍິນດີທີ່ໄດ້ລົມກັນເດີ້.").unwrap();
+        let audio = t.synth("ສະບາຍດີ! ຂ້ອຍແມ່ນ Black Cat ເອງ, ຍິນດີທີ່ໄດ້ລົມກັນເດີ້.").unwrap();
         let secs = audio.samples.len() as f32 / audio.rate as f32;
         println!("{secs:.2} s of audio in {:?}", start.elapsed());
         assert!(secs > 1.0, "{secs}");

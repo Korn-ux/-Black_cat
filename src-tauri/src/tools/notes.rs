@@ -274,14 +274,14 @@ mod tests {
     use super::*;
 
     fn temp_root(tag: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("viwe-notes-{tag}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("blackcat-notes-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         d
     }
 
     #[test]
     fn the_documents_folder_counts_every_file() {
-        let r = std::env::temp_dir().join(format!("viwe-docs-count-{}", std::process::id()));
+        let r = std::env::temp_dir().join(format!("blackcat-docs-count-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&r);
         ensure_sections(&r);
         for (_, folder) in SECTIONS {

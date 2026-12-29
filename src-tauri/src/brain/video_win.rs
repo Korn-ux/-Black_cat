@@ -174,11 +174,11 @@ mod tests {
         assert_eq!(sample_times(120.0, 8).len(), 8);
     }
 
-    /// Real video test: `VIWE_VIDEO="C:\path\to\video.mp4" cargo test --lib real_video_extract -- --ignored --nocapture`
+    /// Real video test: `BLACKCAT_VIDEO="C:\path\to\video.mp4" cargo test --lib real_video_extract -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn real_video_extract() {
-        let path = std::env::var("VIWE_VIDEO").expect("set VIWE_VIDEO to a local mp4 path");
+        let path = std::env::var("BLACKCAT_VIDEO").expect("set BLACKCAT_VIDEO to a local mp4 path");
         let res = extract_frames_windows(Path::new(&path), 6).expect("extract_frames_windows failed");
         println!(
             "OK: duration={:.2}s, {}x{}, frames={} (first frame {} bytes base64, {})",

@@ -63,7 +63,7 @@ export function AgentBrainPicker({ value, providers, onChange, toolsMode, onTool
         onChange={(e) => handleProviderChange(e.target.value)}
         style={{ maxWidth: compact ? "165px" : "220px" }}
       >
-        <option value="">ໃຊ້ສະໝອງຫຼັກຂອງ Viwe</option>
+        <option value="">ໃຊ້ສະໝອງຫຼັກຂອງ Black Cat</option>
         {providers.map((p) => (
           <option key={p.provider} value={p.provider}>
             {p.ready ? "✓ " : "○ "}

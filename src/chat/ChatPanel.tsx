@@ -57,7 +57,7 @@ interface Props {
   phase: ListenPhase;
   /** Tool steps of the message being answered. */
   steps: Step[];
-  /** True while Viwe is actively controlling the screen (auto-collapses chat). */
+  /** True while Black Cat is actively controlling the screen (auto-collapses chat). */
   controlling?: boolean;
   /** A new message is about to be sent (clear old steps). */
   onSendStart: () => void;
@@ -76,7 +76,7 @@ export function ChatPanel(props: Props) {
   /** The saved chats side menu is open (remembered across restarts). */
   const [showChats, setShowChats] = useState(() => {
     try {
-      return localStorage.getItem("viwe.chatsOpen") === "1";
+      return localStorage.getItem("blackcat.chatsOpen") === "1";
     } catch {
       return false;
     }
@@ -142,7 +142,7 @@ export function ChatPanel(props: Props) {
     inputRef.current?.focus();
   }
 
-  // Auto-collapse chat into Compact Mode while Viwe is controlling the screen so
+  // Auto-collapse chat into Compact Mode while Black Cat is controlling the screen so
   // the chat window never covers the app she is clicking or typing in.
   useEffect(() => {
     if (controlling) setCompact(true);
@@ -186,7 +186,7 @@ export function ChatPanel(props: Props) {
   /** The sent-messages side menu is open (on unless the user closed it). */
   const [showSent, setShowSent] = useState(() => {
     try {
-      return localStorage.getItem("viwe.sentOpen") !== "0";
+      return localStorage.getItem("blackcat.sentOpen") !== "0";
     } catch {
       return true;
     }
@@ -194,8 +194,8 @@ export function ChatPanel(props: Props) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("viwe.chatsOpen", showChats ? "1" : "0");
-      localStorage.setItem("viwe.sentOpen", showSent ? "1" : "0");
+      localStorage.setItem("blackcat.chatsOpen", showChats ? "1" : "0");
+      localStorage.setItem("blackcat.sentOpen", showSent ? "1" : "0");
     } catch {
       // Private storage off: it just won't be remembered.
     }

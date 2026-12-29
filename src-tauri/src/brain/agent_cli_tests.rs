@@ -4,7 +4,7 @@ use serde_json::json;
 
 fn req() -> ChatRequest {
     ChatRequest {
-        system_stable: "You are Viwe.".into(),
+        system_stable: "You are Black Cat.".into(),
         system_memory: "User's name: Kham.".into(),
         messages: vec![Msg::new(Role::User, "hi"), Msg::new(Role::Assistant, "hello"), Msg::new(Role::User, "ສະບາຍດີ")],
         max_tokens: 100,
@@ -38,13 +38,13 @@ fn model_names_are_checked_before_they_reach_the_command_line() {
 fn prompt_carries_persona_memory_and_the_chat_only_note() {
     let r = req();
     let sys = system_text(&r);
-    assert!(sys.starts_with("You are Viwe."));
+    assert!(sys.starts_with("You are Black Cat."));
     assert!(sys.contains("Kham") && sys.contains(CHAT_ONLY_NOTE));
     let t = transcript(&r);
     assert!(t.contains("### User\nhi") && t.contains("### You\nhello") && t.contains("### User (now)\nສະບາຍດີ"));
     // Codex has no system-prompt flag: the system text leads stdin.
-    assert!(stdin_text(Kind::CodexCli, &r).starts_with("<instructions>\nYou are Viwe."));
-    assert!(!stdin_text(Kind::ClaudeCli, &r).contains("You are Viwe."));
+    assert!(stdin_text(Kind::CodexCli, &r).starts_with("<instructions>\nYou are Black Cat."));
+    assert!(!stdin_text(Kind::ClaudeCli, &r).contains("You are Black Cat."));
 }
 
 #[test]
@@ -71,7 +71,7 @@ fn flags_switch_every_cli_tool_off_and_carry_no_user_text() {
     assert_eq!(codex.last().map(String::as_str), Some("-"), "prompt from stdin");
     assert!(!codex.iter().any(|a| a.contains("dangerously")));
     for a in claude.iter().chain(&agy).chain(&codex) {
-        assert!(!a.contains("Viwe") && !a.contains("ສະບາຍດີ"));
+        assert!(!a.contains("Black Cat") && !a.contains("ສະບາຍດີ"));
     }
 }
 

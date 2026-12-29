@@ -1,4 +1,4 @@
-//! Settings → ຄວາມຈຳ: what Viwe remembers, the conversation summary, the
+//! Settings → ຄວາມຈຳ: what Black Cat remembers, the conversation summary, the
 //! knowledge base at a glance, and the two "forget" buttons.
 
 use super::commands::BrainState;

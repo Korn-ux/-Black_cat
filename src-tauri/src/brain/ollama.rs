@@ -44,7 +44,7 @@ pub fn prompt_was_cut(input: u64, output: u64, context: u64) -> bool {
 
 pub fn cut_notice(context: u64) -> String {
     format!(
-        "Ollama ໃຫ້ພື້ນທີ່ພຽງ {context} token, ຄຳສັ່ງຂອງ Viwe ເລີຍຖືກຕັດ (ລາວອາດລືມບຸກຄະລິກ ແລະ ຕອບບໍ່ເປັນເລື່ອງ). \
+        "Ollama ໃຫ້ພື້ນທີ່ພຽງ {context} token, ຄຳສັ່ງຂອງ Black Cat ເລີຍຖືກຕັດ (ລາວອາດລືມບຸກຄະລິກ ແລະ ຕອບບໍ່ເປັນເລື່ອງ). \
          ແກ້: ເປີດແອັບ Ollama → Settings → Context length ຕັ້ງເປັນ 16k ຂຶ້ນໄປ ແລ້ວຖາມໃໝ່"
     )
 }

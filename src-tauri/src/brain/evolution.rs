@@ -469,7 +469,7 @@ mod tests {
 
     #[test]
     fn reflexion_distills_playbooks_and_tracks_role_stats() {
-        let dir = std::env::temp_dir().join(format!("viwe-evo-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("blackcat-evo-{}", std::process::id()));
         let mem = Memory::in_memory(&dir);
 
         // First run: passed on first try -> no playbook added

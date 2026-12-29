@@ -1,7 +1,7 @@
 //! Sign in, switch account and sign out of the monthly-plan CLIs, from
-//! Settings → Brain. Each CLI does its own sign-in in the browser; Viwe only
+//! Settings → Brain. Each CLI does its own sign-in in the browser; Black Cat only
 //! starts its commands and reads whether it is signed in. No password or
-//! token passes through Viwe, and its output is never shown as-is (it could
+//! token passes through Black Cat, and its output is never shown as-is (it could
 //! hold part of a key): only the fields below.
 
 use super::agent_cli::{self, Kind};
@@ -431,7 +431,7 @@ async fn login_cli_other(
     Ok(status(k).await)
 }
 
-/// Sign in to Antigravity using `agy login --no-browser` so Viwe controls the
+/// Sign in to Antigravity using `agy login --no-browser` so Black Cat controls the
 /// browser OAuth URL (`prompt=select_account` + optional `login_hint`), avoids
 /// double browser tabs, supports pasted auth codes, and verifies identity with
 /// `agy login --status`.

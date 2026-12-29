@@ -114,7 +114,7 @@ export function TeamPanel() {
 
       <Group
         title="ທີມຫຼັກ ແລະ ຜູ້ກວດຄຸນນະພາບ (ກຳນົດ Model ແຍກໄດ້)"
-        note="ແຕ່ລະບົດບາດສາມາດໃຊ້ໂມເດວຕ່າງກັນ (ເຊັ່ນ GPT, Claude, Gemini, Ollama) ແລະ ສາມາດບອກ Viwe ໃນແຊັດໃຫ້ປັບໃຫ້ໄດ້ນຳ."
+        note="ແຕ່ລະບົດບາດສາມາດໃຊ້ໂມເດວຕ່າງກັນ (ເຊັ່ນ GPT, Claude, Gemini, Ollama) ແລະ ສາມາດບອກ Black Cat ໃນແຊັດໃຫ້ປັບໃຫ້ໄດ້ນຳ."
       >
         {BUILTINS.map((b, i) => {
           const entry = config.builtins[b.id] ?? { brain: null, tools_mode: b.defaultTools };
@@ -143,10 +143,10 @@ export function TeamPanel() {
 
       <Group title={`ທີມທີ່ສ້າງເອງ (${agents.length})`}>
         {agents.length === 0 && (
-          <Row label="ຍັງບໍ່ມີທີມທີ່ສ້າງເອງ" hint="ສ້າງໄດ້ດ້ານລຸ່ມ ຫຼື ບອກ Viwe ໃນແຊັດໃຫ້ສ້າງທີມໃໝ່ໃຫ້ໄດ້ເລີຍ." />
+          <Row label="ຍັງບໍ່ມີທີມທີ່ສ້າງເອງ" hint="ສ້າງໄດ້ດ້ານລຸ່ມ ຫຼື ບອກ Black Cat ໃນແຊັດໃຫ້ສ້າງທີມໃໝ່ໃຫ້ໄດ້ເລີຍ." />
         )}
         {agents.map((a, i) => {
-          const modelLabel = a.brain ? `${a.brain.provider}/${a.brain.model}` : "ສະໝອງຫຼັກຂອງ Viwe";
+          const modelLabel = a.brain ? `${a.brain.provider}/${a.brain.model}` : "ສະໝອງຫຼັກຂອງ Black Cat";
           const modeLabel = a.tools_mode === "balanced" ? "ປານກາງ" : "ຄົ້ນຄວ້າ";
           return (
             <Row

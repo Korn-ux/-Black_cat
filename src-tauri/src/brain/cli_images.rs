@@ -68,7 +68,7 @@ mod tests {
 
     #[test]
     fn codex_pictures_are_files_listed_before_the_folder_flag() {
-        let dir = std::env::temp_dir().join(format!("viwe-codex-img-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("blackcat-codex-img-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let mut args: Vec<String> = ["exec", "--json", "-C", "D:\\run", "--model", "m", "-"].iter().map(|s| s.to_string()).collect();
         let (a, b) = (img("image/png"), img("image/jpeg"));

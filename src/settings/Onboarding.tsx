@@ -16,7 +16,7 @@ const STEPS = ["ເລືອກສະໝອງ", "ທົດສອບໄມ", "�
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const [step, setStep] = useState(0);
   const [voiceSettings, setVoiceSettings] = useState<VoiceSettings | null>(null);
-  const [hello, setHello] = useState("ສະບາຍດີ Viwe! ຂ້ອຍຊື່ ");
+  const [hello, setHello] = useState("ສະບາຍດີ Black Cat! ຂ້ອຍຊື່ ");
   const [chatOnly, setChatOnly] = useState(false);
   const [reply, setReply] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
@@ -125,7 +125,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
       {step === 2 && (
         <section>
           <h2>ທັກທາຍລາວເລີຍ 💬</h2>
-          <p className="muted">ບອກຊື່ເຈົ້ານຳ: Viwe ຈະຈື່ໄວ້ ແລະ ເອີ້ນຕາມຊື່. ລາວເປັນໝູ່ສະໜິດທີ່ປາກຮ້າຍໜ້ອຍໜຶ່ງ, ແຕ່ໃຈດີ 😏</p>
+          <p className="muted">ບອກຊື່ເຈົ້ານຳ: Black Cat ຈະຈື່ໄວ້ ແລະ ເອີ້ນຕາມຊື່. ລາວເປັນໝູ່ສະໜິດທີ່ປາກຮ້າຍໜ້ອຍໜຶ່ງ, ແຕ່ໃຈດີ 😏</p>
           <form className="row" onSubmit={sayHello}>
             <input value={hello} onChange={(e) => setHello(e.target.value)} disabled={sending} aria-label="ຂໍ້ຄວາມທຳອິດ" />
             <button type="submit" className="primary" disabled={sending}>

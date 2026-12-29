@@ -20,7 +20,7 @@ interface Props {
 }
 
 const TEST_LINE = "Hi! I'm Black Cat. Nice to meet you.";
-const TEST_LINE_LAO = "ສະບາຍດີ! ຂ້ອຍແມ່ນ Viwe ເອງ, ຍິນດີທີ່ໄດ້ລົມກັນເດີ້.";
+const TEST_LINE_LAO = "ສະບາຍດີ! ຂ້ອຍແມ່ນ Black Cat ເອງ, ຍິນດີທີ່ໄດ້ລົມກັນເດີ້.";
 
 export function VoicePanel({ onClose }: Props) {
   const [view, setView] = useState<VoiceView | null>(null);

@@ -35,7 +35,7 @@ Lao-first, works offline on a local model (Ollama) with on-device speech models,
 
 ## Brand Commitments
 
-- Name: Black Cat. Wake word (planned): "Viwe".
+- Name: Black Cat. Wake word (planned): "Black Cat".
 - Original character art by the developer: flat vector, black / white / green jacket (public/sprites). App icon and cursors are the developer's own drawings (round sunglasses, hand cursors).
 - The settings window should look black-and-white film noir (user request, binding).
 

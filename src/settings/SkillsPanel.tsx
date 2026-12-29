@@ -51,7 +51,7 @@ export function SkillsPanel() {
         <strong>Skills</strong>
       </div>
       <div className="muted">
-        Skill ແມ່ນໂຟນເດີທີ່ມີໄຟລ໌ SKILL.md (ຄຳແນະນຳວ່າຈະເຮັດວຽກໃດໜຶ່ງແນວໃດ). Viwe ອ່ານມັນເມື່ອຄຳຂໍກົງກັບ skill ນັ້ນ.
+        Skill ແມ່ນໂຟນເດີທີ່ມີໄຟລ໌ SKILL.md (ຄຳແນະນຳວ່າຈະເຮັດວຽກໃດໜຶ່ງແນວໃດ). Black Cat ອ່ານມັນເມື່ອຄຳຂໍກົງກັບ skill ນັ້ນ.
         ຕິດຕັ້ງແຕ່ skill ທີ່ເຈົ້າໄວ້ໃຈ: ລາວຈະເຮັດຕາມມັນ.
       </div>
 

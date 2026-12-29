@@ -71,7 +71,7 @@ export function MemoryPanel() {
       </div>
 
       <section>
-        <div className="mem-label">ສິ່ງທີ່ Viwe ຈື່ກ່ຽວກັບເຈົ້າ</div>
+        <div className="mem-label">ສິ່ງທີ່ Black Cat ຈື່ກ່ຽວກັບເຈົ້າ</div>
         <ul className="fact-list">
           {view.facts.map((f) => (
             <li key={f}>
@@ -132,7 +132,7 @@ export function MemoryPanel() {
           <ConfirmButton
             label="ລຶບຄວາມຈຳທັງໝົດ"
             confirm="ກົດອີກເທື່ອ: ລຶບທັງໝົດ"
-            onConfirm={() => run(() => invoke("memory_clear", { everything: true }), "ລຶບຄວາມຈຳທັງໝົດແລ້ວ. Viwe ເລີ່ມຮູ້ຈັກເຈົ້າໃໝ່.")}
+            onConfirm={() => run(() => invoke("memory_clear", { everything: true }), "ລຶບຄວາມຈຳທັງໝົດແລ້ວ. Black Cat ເລີ່ມຮູ້ຈັກເຈົ້າໃໝ່.")}
           />
         </div>
       </section>

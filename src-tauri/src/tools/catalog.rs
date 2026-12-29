@@ -139,7 +139,7 @@ pub const TOOLS: &[Tool] = &[
         schema: || obj(json!({ "url": { "type": "string", "description": "The full http(s) link" } }), &["url"]),
     },
     Tool {
-        name: "adjust_viwe",
+        name: "adjust_blackcat",
         level: Level::Safe,
         label: "ປັບຕັ້ງຄ່າ Black Cat",
         description: "Adjust Black Cat's own runtime UI and behaviour immediately when the user asks: \
@@ -160,7 +160,7 @@ pub const TOOLS: &[Tool] = &[
         },
     },
     Tool {
-        name: "diagnose_viwe",
+        name: "diagnose_blackcat",
         level: Level::Safe,
         label: "ກວດສຸຂະພາບ Black Cat",
         description: "Inspect Black Cat's own runtime health: active brain/model, UI settings (show_player/quiet/scale), \
@@ -356,7 +356,7 @@ pub const TOOLS: &[Tool] = &[
                     "base_url": { "type": "string", "description": "Optional custom base_url (auto-filled for known presets)" },
                     "model": { "type": "string", "description": "Model id for that provider" },
                     "tools_mode": { "type": "string", "enum": ["research", "balanced"], "description": "Optional tool scope: research (web/notes only) or balanced (also project & files with approval)" },
-                    "reset_brain": { "type": "boolean", "description": "True to reset this agent back to Viwe's main brain" }
+                    "reset_brain": { "type": "boolean", "description": "True to reset this agent back to Black Cat's main brain" }
                 }),
                 &["agent"],
             )

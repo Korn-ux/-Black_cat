@@ -115,7 +115,7 @@ export function DocApp() {
     return (
       <main className="doc-empty">
         <p>ຍັງບໍ່ມີເອກະສານ</p>
-        <p className="muted">ເມື່ອ Viwe ຂຽນບັນທຶກ ຫຼື ໄຟລ໌ໃຫ້, ມັນຈະສະແດງຢູ່ນີ້.</p>
+        <p className="muted">ເມື່ອ Black Cat ຂຽນບັນທຶກ ຫຼື ໄຟລ໌ໃຫ້, ມັນຈະສະແດງຢູ່ນີ້.</p>
         {status && <p className="muted">{status}</p>}
       </main>
     );

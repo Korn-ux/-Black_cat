@@ -317,7 +317,7 @@ mod tests {
         assert_eq!(facts(MEMORIES_TEMPLATE), Vec::<String>::new(), "the template has no facts");
         assert_eq!(facts("# M\n\n- likes cats\n* drives a Vios\nplain line\n-   \n"), ["likes cats", "drives a Vios"]);
 
-        let d = std::env::temp_dir().join(format!("viwe-facts-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("blackcat-facts-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         let p = d.join("memories.md");
@@ -330,7 +330,7 @@ mod tests {
 
     #[test]
     fn remember_and_forget_lines() {
-        let d = std::env::temp_dir().join(format!("viwe-remember-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("blackcat-remember-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         let p = d.join("memories.md");
@@ -355,7 +355,7 @@ mod tests {
 
     #[test]
     fn backs_up_and_restores_memory_db_automatically() {
-        let root = std::env::temp_dir().join(format!("viwe-backup-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("blackcat-backup-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let data = root.join("appdata");
         let backup = root.join("backup");

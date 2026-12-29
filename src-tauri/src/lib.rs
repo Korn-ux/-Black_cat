@@ -268,7 +268,7 @@ pub fn run() {
             let high_mode = CheckMenuItem::with_id(app, "high_mode", "ໂມດລະດັບສູງ 🔴", true, high, None::<&str>)?;
             let sep1 = PredefinedMenuItem::separator(app)?;
             let chat = MenuItem::with_id(app, "chat", "ລົມ", true, None::<&str>)?;
-            let doc = MenuItem::with_id(app, "doc", "ເອກະສານທີ່ Viwe ຂຽນ", true, None::<&str>)?;
+            let doc = MenuItem::with_id(app, "doc", "ເອກະສານທີ່ Black Cat ຂຽນ", true, None::<&str>)?;
             let stop = MenuItem::with_id(app, "hush", "ຢຸດທຸກຢ່າງ (Ctrl+Alt+P)", true, None::<&str>)?;
             let poses = Submenu::with_items(
                 app,

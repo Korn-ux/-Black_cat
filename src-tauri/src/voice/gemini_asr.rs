@@ -189,8 +189,8 @@ mod tests {
 
     #[test]
     fn sends_the_audio_as_wav_and_reads_the_words() {
-        let (base, seen) = fake_server("200 OK", "application/json", &answer(" ສະບາຍດີ Viwe\n"));
-        assert_eq!(asr(&base).transcribe(&[0.0, 0.5, -0.5]).unwrap(), "ສະບາຍດີ Viwe");
+        let (base, seen) = fake_server("200 OK", "application/json", &answer(" ສະບາຍດີ Black Cat\n"));
+        assert_eq!(asr(&base).transcribe(&[0.0, 0.5, -0.5]).unwrap(), "ສະບາຍດີ Black Cat");
         let req = seen.lock().unwrap().clone();
         assert!(req.starts_with(&format!("POST /v1/models/{}:generateContent", MODELS[0])), "{req}");
         assert!(req.to_lowercase().contains("x-goog-api-key: k123"));

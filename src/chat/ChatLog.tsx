@@ -49,7 +49,7 @@ export function SentList({ turns, openKey, onPick, onUnqueue, onReply, onReuse, 
           {turns.map((t) =>
             confirm === t.key ? (
               <li key={t.key} className="chat-item confirm">
-                <span className="chat-item-ask">ລົບ “{quoteLine(t.user)}” ແລະ ຄຳຕອບຂອງນາງ? Viwe ຈະລືມເລື່ອງນີ້.</span>
+                <span className="chat-item-ask">ລົບ “{quoteLine(t.user)}” ແລະ ຄຳຕອບຂອງນາງ? Black Cat ຈະລືມເລື່ອງນີ້.</span>
                 <span className="chat-item-btns">
                   <button type="button" className="chat-item-no" onClick={() => setConfirm(null)} autoFocus>
                     ບໍ່

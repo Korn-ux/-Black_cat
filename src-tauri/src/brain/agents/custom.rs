@@ -1,4 +1,4 @@
-//! User- and Viwe-created custom specialist agents, stored in `settings.json`
+//! User- and Black Cat-created custom specialist agents, stored in `settings.json`
 //! under key `"custom_agents"`. Custom agents run through the exact same safe
 //! read-only `TEAM_TOOLS` pipeline as built-in agents (never screen/mouse/keys
 //! or memories.md) and ask before saving their work.
@@ -23,7 +23,7 @@ pub struct CustomAgent {
     /// Default knowledge-base section: "notes" | "documents" | "creative" | "cars".
     #[serde(default = "default_section")]
     pub default_section: String,
-    /// Optional dedicated provider/model override (None = follow Viwe's active brain).
+    /// Optional dedicated provider/model override (None = follow Black Cat's active brain).
     #[serde(default)]
     pub brain: Option<BrainOverride>,
     /// Tool scope: "research" (read web/notes) or "balanced" (also project/files).
@@ -191,7 +191,7 @@ pub fn delete_agent(app: &AppHandle, id: &str) -> Result<Vec<CustomAgent>, Strin
     Ok(all)
 }
 
-/// Prompt block injected into `system_memory` so Viwe knows her custom team.
+/// Prompt block injected into `system_memory` so Black Cat knows her custom team.
 pub fn prompt_block(app: &AppHandle) -> String {
     let all = list(app);
     if all.is_empty() {

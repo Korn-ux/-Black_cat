@@ -13,7 +13,7 @@ use std::path::PathBuf;
 use std::process::Stdio;
 use std::time::Duration;
 
-const VIWE_KEYRING_SERVICE: &str = "com.blackcat.app";
+const BLACKCAT_KEYRING_SERVICE: &str = "com.blackcat.app";
 
 /// One saved or discovered CLI account profile (provider-agnostic).
 #[derive(Serialize, Clone, Debug, PartialEq, Eq)]
@@ -215,7 +215,7 @@ fn save_saved_index(prefix: &str, idx: &SavedIndex) -> Result<(), String> {
 
 fn profile_keyring_entry(prefix: &str, email: &str) -> Result<keyring::Entry, String> {
     let key = super::agy_home::account_dir_name(email).ok_or_else(|| "ອີເມວບໍ່ຖືກຕ້ອງ".to_string())?;
-    keyring::Entry::new(VIWE_KEYRING_SERVICE, &format!("{prefix}-account:{key}")).map_err(|e| e.to_string())
+    keyring::Entry::new(BLACKCAT_KEYRING_SERVICE, &format!("{prefix}-account:{key}")).map_err(|e| e.to_string())
 }
 
 fn read_profile_secret(prefix: &str, email: &str) -> Option<Vec<u8>> {

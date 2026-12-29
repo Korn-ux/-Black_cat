@@ -36,7 +36,7 @@ export function PlayerApp() {
       .appearance()
       .then((a) => setShowPlayer(a.show_player))
       .catch(() => {});
-    const offSeated = listen<boolean>("viwe-seated", (e) => setSeated(e.payload));
+    const offSeated = listen<boolean>("blackcat-seated", (e) => setSeated(e.payload));
     const offLook = listen<Appearance>("appearance-changed", (e) => setShowPlayer(e.payload.show_player));
     return () => {
       offSeated.then((f) => f());

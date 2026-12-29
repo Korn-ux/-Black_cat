@@ -1,5 +1,5 @@
 //! Black Cat's safe self-adaptation tools:
-//! - Level 1 (`adjust_viwe`, `diagnose_viwe`): instant runtime self-control
+//! - Level 1 (`adjust_blackcat`, `diagnose_blackcat`): instant runtime self-control
 //!   (compact mode, music tag toggle, voice mute/quiet, character scale/speed,
 //!   and reading her own checkpoints/timing/eval health).
 //! - Level 2 (`propose_self_fix`): dispatches her dev+test team to propose and
@@ -28,7 +28,7 @@ pub fn is_immutable_core(path: &Path) -> bool {
 }
 
 /// Level 1: adjust Black Cat's own UI, music tag, voice quiet mode, or character settings.
-pub fn adjust_viwe(app: &AppHandle, input: &Value) -> Result<String, String> {
+pub fn adjust_blackcat(app: &AppHandle, input: &Value) -> Result<String, String> {
     let mut changes: Vec<String> = Vec::new();
 
     if let Some(show) = input.get("show_player").and_then(Value::as_bool) {
@@ -74,7 +74,7 @@ pub fn adjust_viwe(app: &AppHandle, input: &Value) -> Result<String, String> {
 
 /// Level 1: inspect Black Cat's own runtime health (settings, active brain,
 /// interrupted checkpoints, recent timing/cutoffs, and team eval health).
-pub fn diagnose_viwe(app: &AppHandle) -> Result<String, String> {
+pub fn diagnose_blackcat(app: &AppHandle) -> Result<String, String> {
     let g = settings::general(app);
     let ch = settings::character(app);
     let brain = app.state::<BrainState>();
@@ -147,12 +147,6 @@ fn default_self_repo() -> Option<PathBuf> {
             if anc.join("src-tauri").join("Cargo.toml").is_file() && anc.join("package.json").is_file() {
                 return Some(anc.to_path_buf());
             }
-        }
-    }
-    if let Some(home) = std::env::var_os("USERPROFILE").map(PathBuf::from) {
-        let candidate = home.join("Documents").join("Web_App").join("Miss_View");
-        if candidate.join("src-tauri").join("Cargo.toml").is_file() {
-            return Some(candidate);
         }
     }
     None

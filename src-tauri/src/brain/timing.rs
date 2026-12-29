@@ -271,7 +271,7 @@ mod tests {
 
     #[test]
     fn append_writes_one_json_line_without_text() {
-        let dir = std::env::temp_dir().join(format!("viwe-timing-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("blackcat-timing-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         append(&dir, &base());
         append(&dir, &base());

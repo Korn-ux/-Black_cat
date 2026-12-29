@@ -172,7 +172,7 @@ fn checked_by(state: &DocState, path: &str, saved_work: impl FnOnce(&str) -> boo
     if saved {
         return Err("ບໍ່ພົບໄຟລ໌ນີ້ແລ້ວ ອາດຖືກຍ້າຍ ຫຼື ລົບໄປ".into());
     }
-    Err("ເປີດໄດ້ສະເພາະເອກະສານທີ່ Viwe ຂຽນ".into())
+    Err("ເປີດໄດ້ສະເພາະເອກະສານທີ່ Black Cat ຂຽນ".into())
 }
 
 /// The document at `path` (one she wrote), or the newest one.
@@ -319,7 +319,7 @@ mod tests {
     #[test]
     fn saved_works_open_while_the_file_exists() {
         let s = DocState::default();
-        let d = std::env::temp_dir().join(format!("viwe-saved-work-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("blackcat-saved-work-{}", std::process::id()));
         std::fs::create_dir_all(&d).unwrap();
         let f = d.join("old.md");
         std::fs::write(&f, "# old").unwrap();
@@ -366,7 +366,7 @@ mod tests {
 
     #[test]
     fn loads_text_and_refuses_missing_files() {
-        let dir = std::env::temp_dir().join(format!("viwe-doc-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("blackcat-doc-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let f = dir.join("ບົດ.md");
         std::fs::write(&f, "# ຫົວຂໍ້\n\n• ໜຶ່ງ").unwrap();

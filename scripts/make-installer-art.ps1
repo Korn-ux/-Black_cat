@@ -1,4 +1,4 @@
-# Generates Miss Viwe's Windows installer icon (installer.ico) and
+# Generates Black Cat's Windows installer icon (installer.ico) and
 # NSIS / WiX wizard artwork (sidebar & header BMPs) using .NET System.Drawing.
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
@@ -212,7 +212,7 @@ function Draw-SidebarPanel([System.Drawing.Graphics]$g, [System.Drawing.Image]$i
     $sf = New-Object System.Drawing.StringFormat
     $sf.Alignment = [System.Drawing.StringAlignment]::Center
 
-    $g.DrawString("MISS VIWE", $titleFont, $whiteBrush, ($w / 2), 18, $sf)
+    $g.DrawString("BLACK CAT", $titleFont, $whiteBrush, ($w / 2), 18, $sf)
     $g.DrawString("AI COMPANION", $subFont, $greenBrush, ($w / 2), 42, $sf)
 
     # Full-body character sprite centered
@@ -273,7 +273,7 @@ try {
     $sf2 = New-Object System.Drawing.Font("Segoe UI", 7.2, [System.Drawing.FontStyle]::Regular)
     $wb = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 244, 248, 244))
     $gb = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 132, 236, 98))
-    $g.DrawString("Miss Viwe", $hf, $wb, 58, 12)
+    $g.DrawString("Black Cat", $hf, $wb, 58, 12)
     $g.DrawString("Setup", $sf2, $gb, 59, 31)
     $g.Dispose(); $hBg.Dispose(); $accent.Dispose(); $hf.Dispose(); $sf2.Dispose(); $wb.Dispose(); $gb.Dispose()
     Save-24BitBmp $nsisHead (Join-Path $iconsDir "nsis-header.bmp")

@@ -11,8 +11,8 @@ pub fn describe(name: &str, input: &Value) -> String {
         "search_youtube" => s("query"),
         "search_web" => s("query"),
         "fetch_url" => s("url"),
-        "adjust_viwe" => "ປັບຕັ້ງຄ່າໜ້າຈໍ/ເພງ/ສຽງ".into(),
-        "diagnose_viwe" => "ກວດສະຖານະລະບົບ Black Cat".into(),
+        "adjust_blackcat" => "ປັບຕັ້ງຄ່າໜ້າຈໍ/ເພງ/ສຽງ".into(),
+        "diagnose_blackcat" => "ກວດສະຖານະລະບົບ Black Cat".into(),
         "propose_self_fix" => format!("{} — {}", s("area"), s("issue")),
         "git_commit_push" => {
             let push = input.get("push").and_then(Value::as_bool) == Some(true);

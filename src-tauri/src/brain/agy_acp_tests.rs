@@ -53,7 +53,7 @@ fn text_replies_and_errors_are_read() {
 /// A fake server: `cmd /c type <file>` prints the replies (ids are fixed, so
 /// the order works without reading our requests).
 fn fake(lines: &str) -> (AcpRun, PathBuf) {
-    let dir = std::env::temp_dir().join(format!("viwe-acp-{}-{}", std::process::id(), lines.len()));
+    let dir = std::env::temp_dir().join(format!("blackcat-acp-{}-{}", std::process::id(), lines.len()));
     std::fs::create_dir_all(&dir).unwrap();
     let out = dir.join("out.jsonl");
     std::fs::write(&out, lines).unwrap();

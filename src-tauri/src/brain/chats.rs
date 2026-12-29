@@ -448,7 +448,7 @@ mod tests {
 
     #[test]
     fn titles_are_the_first_line_shortened() {
-        assert_eq!(title_from("  \n ສະບາຍດີ Viwe \nແຖວສອງ"), "ສະບາຍດີ Viwe");
+        assert_eq!(title_from("  \n ສະບາຍດີ Black Cat \nແຖວສອງ"), "ສະບາຍດີ Black Cat");
         assert_eq!(title_from("   "), UNTITLED);
         let long = "ກ".repeat(80);
         let t = title_from(&long);
