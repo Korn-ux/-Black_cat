@@ -284,7 +284,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("mv-names-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let base = dir.join("lex.txt");
-        std::fs::write(&base, "black x
+        std::fs::write(&base, "blacky x
 black || b l ˈ æ k
 cat || k ˈ æ t
 ").unwrap();
